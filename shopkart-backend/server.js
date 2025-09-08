@@ -23,6 +23,7 @@ connectMongoDB();  // MongoDB
 
 try {
   await sequelize.authenticate();
+    // await db.query("SELECT 1");
   console.log('✅ MySQL connected');
 } catch (error) {
   console.error('❌ MySQL connection failed:', error);

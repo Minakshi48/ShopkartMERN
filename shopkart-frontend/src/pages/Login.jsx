@@ -9,14 +9,16 @@ export default function Login() {
   const nav = useNavigate();
 
   const onSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await login(form);
-      nav("/");
-    } catch (err) {
-      alert(err?.response?.data?.message || "Login failed");
-    }
-  };
+  e.preventDefault();
+  try {
+    console.log("Submitting:", form);   // 🔍 check what’s inside form
+    await login(form);
+    nav("/");
+  } catch (err) {
+    alert(err?.response?.data?.message || "Login failed");
+  }
+};
+
 
   return (
     <form onSubmit={onSubmit} className="max-w-md mx-auto bg-white p-6 rounded shadow mt-6">
